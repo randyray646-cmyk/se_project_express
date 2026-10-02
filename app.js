@@ -16,7 +16,7 @@ mongoose
 app.use(express.json());
 app.use((req, res, next) => {
   req.user = {
-    _id: "YOUR_TEST_USER_ID",
+    _id: new mongoose.Types.ObjectId(),
   };
   next();
 });

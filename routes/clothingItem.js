@@ -8,6 +8,6 @@ const {
 
 router.get("/", getItems);
 router.post("/", createItem);
-router.get("/:itemId", deleteItem);
+router.delete("/:itemId", deleteItem);
 
 module.exports = router;
