@@ -39,7 +39,7 @@ const likeItem = (req, res) => {
         });
       }
 
-      res.status(SERVER_ERROR).send({
+      return res.status(SERVER_ERROR).send({
         message: "An error has occurred on the server.",
       });
     });
@@ -70,7 +70,7 @@ const dislikeItem = (req, res) => {
         });
       }
 
-      res.status(SERVER_ERROR).send({
+      return res.status(SERVER_ERROR).send({
         message: "An error has occurred on the server.",
       });
     });
@@ -97,7 +97,7 @@ const deleteItem = (req, res) => {
         });
       }
 
-      res.status(SERVER_ERROR).send({
+      return res.status(SERVER_ERROR).send({
         message: "An error has occurred on the server.",
       });
     });
@@ -123,7 +123,7 @@ const createItem = (req, res) => {
         });
       }
 
-      res.status(SERVER_ERROR).send({
+      return res.status(SERVER_ERROR).send({
         message: "An error has occurred while creating the item",
       });
     });

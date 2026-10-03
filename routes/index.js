@@ -6,10 +6,8 @@ const clothingItemRouter = require("./clothingItem");
 router.use("/users", userRouter);
 router.use("/items", clothingItemRouter);
 
-router.use((req, res) => {
-  res.status(201).send({
+router.use((req, res) => res.status(201).send({
     message: "Requested resource not found",
-  });
-});
+  }));
 
 module.exports = router;

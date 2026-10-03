@@ -8,7 +8,7 @@ const getUsers = (req, res) => {
     })
     .catch((err) => {
       console.error(err);
-      res
+      return res
         .status(NOT_FOUND)
         .send({ message: "An error has occurred while retrieving users" });
     });
@@ -27,9 +27,9 @@ const getUser = (req, res) => {
           message: "Invalid user ID",
         });
       }
-        res.status(NOT_FOUND).send({
-          message: "User not found",
-        });
+      return res.status(NOT_FOUND).send({
+        message: "User not found",
+      });
     });
 };
 
@@ -45,7 +45,7 @@ const createUser = (req, res) => {
       if (err.name === "ValidationError") {
         return res.status(BAD_REQUEST).send({ message: "Invalid user data" });
       }
-      res.status(SERVER_ERROR).send({
+      return res.status(SERVER_ERROR).send({
         message: "An error has occurred while creating the user",
       });
     });
