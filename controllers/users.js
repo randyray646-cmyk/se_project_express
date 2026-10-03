@@ -1,4 +1,5 @@
 const User = require("../models/user");
+const { BAD_REQUEST, NOT_FOUND, SERVER_ERROR } = require("../utils/errors");
 
 const getUsers = (req, res) => {
   User.find({})
@@ -8,8 +9,8 @@ const getUsers = (req, res) => {
     .catch((err) => {
       console.error(err);
       res
-        .status(500)
-        .send({ message: "An error has occurred while retrieving users", err });
+        .status(NOT_FOUND)
+        .send({ message: "An error has occurred while retrieving users" });
     });
 };
 
@@ -22,11 +23,11 @@ const getUser = (req, res) => {
     .catch((err) => {
       console.error(err);
       if (err.name === "CastError") {
-        return res.status(400).send({
+        return res.status(BAD_REQUEST).send({
           message: "Invalid user ID",
         });
       }
-        res.status(404).send({
+        res.status(NOT_FOUND).send({
           message: "User not found",
         });
     });
@@ -40,13 +41,12 @@ const createUser = (req, res) => {
       res.status(201).send(user);
     })
     .catch((err) => {
-      console.error(err.name);
+      console.error(err);
       if (err.name === "ValidationError") {
-        return res.status(400).send({ message: "Invalid user data", err });
+        return res.status(BAD_REQUEST).send({ message: "Invalid user data" });
       }
-      res.status(500).send({
+      res.status(SERVER_ERROR).send({
         message: "An error has occurred while creating the user",
-        err,
       });
     });
 };

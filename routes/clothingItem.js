@@ -4,10 +4,14 @@ const {
   getItems,
   createItem,
   deleteItem,
-} = require('../controllers/clothingItem');
+  likeItem,
+  dislikeItem,
+} = require("../controllers/clothingItem");
 
 router.get("/", getItems);
 router.post("/", createItem);
+router.put("/:itemId/likes", likeItem);
+router.delete("/:itemId/likes", dislikeItem);
 router.delete("/:itemId", deleteItem);
 
 module.exports = router;
