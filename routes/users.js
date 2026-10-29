@@ -1,11 +1,11 @@
 const router = require("express").Router();
-const {
-  getCurrentUser,
-  updateCurrentUser,
-} = require("../controllers/users");
+const auth = require("../middlewares/auth");
+const { getCurrentUser, updateCurrentUser } = require("../controllers/users");
+
+router.use(auth);
 
 router.get("/me", getCurrentUser);
-router.put("/me", updateCurrentUser);
+router.patch("/me", updateCurrentUser);
 
 // router.get("/", getUsers);
 // router.get("/:userId", getUser);
