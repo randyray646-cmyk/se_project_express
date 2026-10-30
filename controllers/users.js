@@ -133,12 +133,12 @@ const createUser = (req, res) => {
       }
 
       if (err.name === "ValidationError") {
-        return res.status(BAD_REQUEST).send({
+        return res.status(SERVER_ERROR).send({
           message: "Invalid user data",
         });
       }
 
-      return res.status(SERVER_ERROR).send({
+      return res.status(BAD_REQUEST).send({
         message: "An error has occurred on the server.",
       });
     });

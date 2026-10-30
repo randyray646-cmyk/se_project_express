@@ -11,5 +11,5 @@ module.exports = {
   SERVER_ERROR,
   CONFLICT,
   FORBIDDEN,
-  UNAUTHORIZED
+  UNAUTHORIZED,
 };
