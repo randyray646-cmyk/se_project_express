@@ -9,10 +9,10 @@ const {
   dislikeItem,
 } = require("../controllers/clothingItem");
 
-//public routes
+// public routes
 router.get("/", getItems);
 
-//authenticated routes
+// authenticated routes
 router.use(auth);
 
 router.post("/", createItem);

@@ -1,14 +1,8 @@
-const User = require("../models/user");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const User = require("../models/user");
 const { JWT_SECRET } = require("../utils/config");
-const {
-  BAD_REQUEST,
-  NOT_FOUND,
-  SERVER_ERROR,
-  CONFLICT,
-  UNAUTHORIZED,
-} = require("../utils/errors");
+const { BAD_REQUEST, NOT_FOUND, SERVER_ERROR,CONFLICT,UNAUTHORIZED } = require("../utils/errors");
 
 const getUsers = (req, res) => {
   User.find({})
@@ -114,7 +108,9 @@ const createUser = (req, res) => {
 
   bcrypt
     .hash(password, 10)
-    .then((hash) => User.create({ name, avatar, email, password: hash }))
+    .then((hash) =>
+      User.create({ name, avatar, email, password: hash })
+    )
     .then((user) => {
       res.status(201).send({
         _id: user._id,
@@ -133,22 +129,15 @@ const createUser = (req, res) => {
       }
 
       if (err.name === "ValidationError") {
-        return res.status(SERVER_ERROR).send({
+        return res.status(BAD_REQUEST).send({
           message: "Invalid user data",
         });
       }
 
-      return res.status(BAD_REQUEST).send({
+      return res.status(SERVER_ERROR).send({
         message: "An error has occurred on the server.",
       });
     });
 };
 
-module.exports = {
-  getUsers,
-  createUser,
-  getUser,
-  login,
-  getCurrentUser,
-  updateCurrentUser,
-};
+module.exports = { getUsers, createUser, getUser, login, getCurrentUser, updateCurrentUser };
