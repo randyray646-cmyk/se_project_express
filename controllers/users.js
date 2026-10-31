@@ -7,7 +7,6 @@ const {
   NOT_FOUND,
   SERVER_ERROR,
   CONFLICT,
-  UNAUTHORIZED,
 } = require("../utils/errors");
 
 const getUsers = (req, res) => {
