@@ -2,7 +2,13 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/user");
 const { JWT_SECRET } = require("../utils/config");
-const { BAD_REQUEST, NOT_FOUND, SERVER_ERROR,CONFLICT,UNAUTHORIZED } = require("../utils/errors");
+const {
+  BAD_REQUEST,
+  NOT_FOUND,
+  SERVER_ERROR,
+  CONFLICT,
+  UNAUTHORIZED,
+} = require("../utils/errors");
 
 const getUsers = (req, res) => {
   User.find({})
@@ -83,7 +89,13 @@ const updateCurrentUser = (req, res) => {
 const login = (req, res) => {
   const { email, password } = req.body;
 
-  User.findUserByCredentials(email, password)
+  if (!email || !password) {
+    return res.status(BAD_REQUEST).send({
+      message: "Email and password are required",
+    });
+  }
+
+  return User.findUserByCredentials(email, password)
     .then((user) => {
       const token = jwt.sign({ _id: user._id }, JWT_SECRET, {
         expiresIn: "7d",
@@ -93,7 +105,7 @@ const login = (req, res) => {
     .catch((err) => {
       console.error(err);
       if (err.message === "Invalid email or password") {
-        return res.status(UNAUTHORIZED).send({
+        return res.status(BAD_REQUEST).send({
           message: "Invalid email or password",
         });
       }
@@ -108,9 +120,7 @@ const createUser = (req, res) => {
 
   bcrypt
     .hash(password, 10)
-    .then((hash) =>
-      User.create({ name, avatar, email, password: hash })
-    )
+    .then((hash) => User.create({ name, avatar, email, password: hash }))
     .then((user) => {
       res.status(201).send({
         _id: user._id,
@@ -140,4 +150,11 @@ const createUser = (req, res) => {
     });
 };
 
-module.exports = { getUsers, createUser, getUser, login, getCurrentUser, updateCurrentUser };
+module.exports = {
+  getUsers,
+  createUser,
+  getUser,
+  login,
+  getCurrentUser,
+  updateCurrentUser,
+};
